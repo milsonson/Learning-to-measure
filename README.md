@@ -20,6 +20,7 @@ low-capacity classifier. The paper evaluates it on two acoustic tasks:
 |---|---|
 | `diffphys/dpf/` | Operator library (`ops.py`), the ten candidate structures (`routes.py`), DPF models and the shared training loop (`run.py`), prism baselines (`blackbox.py`, `classical.py`) and prism nested selection (`nested_routes.py`) |
 | `diffphys/prism/cache_baseband.py` | 3 kHz demodulation of the prism recordings (input of every prism model) |
+| `diffphys/prism/baselines_logo_adapted.py`, `diffphys/prism/legacy/` | 306-feature prism baseline under leave-one-speed-out, with the unchanged flat sources of the original prism repository it imports |
 | `experiments/route_comparison/configs/` | Band shape and intensity transform of the ten candidate structures (`route_0` = Gaussian + log, the selected structure) |
 | `scripts/` | `train_steel.py` (steel training), `score_steel.py` (cell-balanced recall), `verify_paper_numbers.py` (recomputes the paper's numbers from `results/`) |
 | `results/` | Per-segment / per-recording predictions and summary tables behind every table and figure, plus plot data for Fig. 3-5 |
@@ -92,6 +93,7 @@ python diffphys/dpf/run.py --scene prism --models route_0 --epochs 120 --fronten
 | Ten candidate structures, 40 epochs (Table 4) | `python experiments/run_route_comparison.py --scenes prism` |
 | CNN on DPF-extracted spectra (Table 3) | `python diffphys/dpf/blackbox.py logfreq_dilation` |
 | Order-tracking pipelines (Table 3) | `python diffphys/dpf/classical.py prism` |
+| 306 handcrafted features (Table 3) | `python diffphys/prism/baselines_logo_adapted.py --mode fixed --out runs/prism_306` (one fold: add `--seeds 42 --gears 80`, about 1.5 min) |
 | Nested structure selection (Section 5.3.1) | `python diffphys/dpf/nested_routes.py --scene prism` |
 
 Each run writes `result.json` per fold (predictions, learned parameters, rotation-frequency diagnostics)
@@ -102,7 +104,9 @@ and `summary.json` per model.
 * Training with `scripts/train_steel.py` reproduces the archived steel DPF results prediction for
   prediction: ten spot-checked folds (learned, frozen, theoretical f_c, band-only, window-only,
   slope-only, energy-only, power-law and rectangular-band structures) gave identical predictions on
-  our GPU with PyTorch 2.11, although the archive was produced with PyTorch 2.5.1.
+  our GPU with PyTorch 2.11, although the archive was produced with PyTorch 2.5.1. A full 120-epoch
+  prism seed (LR 1e-3) and one fold of the 306-feature baseline (seed 42, speed 80) also matched the
+  archive exactly.
 * The spectrogram CNN is not bit-reproducible: cuDNN convolution training is non-deterministic, and
   repeated runs of one fold differ by several segments.
 * Other GPUs or library versions can shift individual predictions; differences of a few tenths of a
