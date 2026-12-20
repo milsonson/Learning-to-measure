@@ -1,0 +1,6 @@
+state,model,cell_balanced_recall
+frozen_geometric_grid,dpf_frozen,85.32134
+frozen_theoretical_fc,dpf_frozen_theoretical_fc,85.138377
+windows_learned,dpf_learn_windows,85.712408
+bands_learned,dpf_learn_bands,88.990759
+all_learned,dpf_learned,89.949926

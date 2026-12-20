@@ -1,0 +1,39 @@
+model,archive_name,description,seeds,cell_balanced_recall,recall_0.5mm,recall_0.8mm,recall_1.0mm,recall_1.5mm,segment_accuracy
+dpf_learned,L8,"DPF selected structure (Gaussian + log), front-end learned, peak LR 1e-3",3,89.949926,97.436758,84.436384,85.666292,92.260269,89.160305
+dpf_frozen,F8,"DPF selected structure, frozen at the initial geometric grid (front-end LR 0)",3,85.32134,98.160815,78.387941,77.624308,87.112296,83.528414
+dpf_frozen_theoretical_fc,P8,"DPF selected structure, frozen; bands 2-4 at the theoretical coincidence frequencies",3,85.138377,98.080471,74.966401,75.859717,91.646917,84.206955
+dpf_learn_windows,learn_windows,"DPF selected structure, windows learned, bands frozen",3,85.712408,97.39049,78.446918,79.507196,87.505029,83.935539
+dpf_learn_bands,learn_bands,"DPF selected structure, bands learned, windows frozen",3,88.990759,97.641886,83.577762,83.567322,91.176066,88.07464
+dpf_slope_only,D4only,DPF selected structure retrained with decay slopes only,3,67.700266,97.1254,59.147538,42.764152,71.763974,66.089907
+dpf_energy_only,E4only,DPF selected structure retrained with relative energies only,3,49.726253,75.085128,47.537853,33.290572,42.991459,47.871077
+std_mean_learned,band_stats,"Equal-dimension statistical substitute (windowed std and mean), learned",3,86.633364,92.479063,83.697581,79.885185,90.471629,85.750636
+spectrogram_cnn,CNN,Spectrogram CNN on the same input and augmentation,3,51.646517,84.680098,44.032455,12.423913,65.449602,49.872774
+sincnet_style,sinc44,SincNet-style learnable waveform front-end,3,52.825931,65.169648,69.593018,26.973441,49.567618,52.179813
+leaf_style,leaf44,LEAF-style learnable waveform front-end,3,65.752511,81.760393,64.237969,34.442378,82.569307,64.478372
+resonance_peak_features,peak8,Resonance-peak features with a classical classifier (fit once),1,55.169507,72.49038,51.283943,37.159493,59.744211,55.063613
+seven_fixed_bands,third_DE,"Seven fixed 1/3-octave bands, slope and energy, classical classifier (fit once)",1,84.882066,96.192815,86.011056,67.051971,90.272424,82.493639
+dpf_learned__rbf_svm,L8__svm,"Frozen learned DPF readouts, RBF-SVM",3,87.664981,93.362334,83.115842,79.628847,94.5529,86.361323
+dpf_frozen__rbf_svm,F8__svm,"Frozen-grid DPF readouts, RBF-SVM (fit once)",1,80.448095,95.210392,76.540844,61.467515,88.573629,78.778626
+dpf_frozen_theoretical_fc__rbf_svm,P8__svm,"Theoretical-fc DPF readouts, RBF-SVM (fit once)",1,83.89105,94.72956,78.4183,70.477549,91.93879,82.697201
+std_mean_learned__rbf_svm,band_stats__svm,"Frozen learned std & mean readouts, RBF-SVM",3,87.596968,92.135508,83.705753,79.6889,94.857709,86.157761
+dpf_learned__random_forest,L8__rf,"Frozen learned DPF readouts, random forest",3,79.389509,96.703005,84.747737,42.785181,93.322115,77.964377
+dpf_learned__gradient_boosted_trees,L8__hgb,"Frozen learned DPF readouts, gradient-boosted trees",3,79.674583,90.995108,82.165429,53.91453,91.623265,78.422392
+route_1_learned,route_1,"Candidate structure 1: raised_cosine band, log transform, learned",3,89.2016,97.652798,82.544537,85.958193,90.650872,88.193384
+route_1_frozen,route_1_frozen,"Candidate structure 1: raised_cosine band, log transform, frozen",3,84.362587,98.160527,77.799385,75.156166,86.334271,82.64631
+route_2_learned,route_2,"Candidate structure 2: rectangular band, sqrt transform, learned",3,65.253981,71.823822,64.352955,49.519899,75.31925,64.715861
+route_2_frozen,route_2_frozen,"Candidate structure 2: rectangular band, sqrt transform, frozen",3,51.938616,49.542833,48.380786,39.005631,70.825215,51.58609
+route_3_learned,route_3,"Candidate structure 3: gaussian band, power transform, learned",3,79.254345,86.357196,67.169192,71.250226,92.240768,78.490246
+route_3_frozen,route_3_frozen,"Candidate structure 3: gaussian band, power transform, frozen",3,55.262814,51.759219,46.96796,43.691294,78.632785,55.029686
+route_4_learned,route_4,"Candidate structure 4: gaussian band, identity transform, learned",3,52.156781,62.040413,46.029305,39.654427,60.902978,51.670908
+route_4_frozen,route_4_frozen,"Candidate structure 4: gaussian band, identity transform, frozen",3,47.834552,54.387271,41.03167,40.676004,55.243264,47.871077
+route_5_learned,route_5,"Candidate structure 5: rectangular band, power transform, learned",3,73.30303,85.247617,52.980524,66.194789,88.78919,72.434266
+route_5_frozen,route_5_frozen,"Candidate structure 5: rectangular band, power transform, frozen",3,51.938616,49.542833,48.380786,39.005631,70.825215,51.58609
+route_6_learned,route_6,"Candidate structure 6: gaussian band, sqrt transform, learned",3,67.942877,78.110698,61.083178,51.240015,81.337617,66.92112
+route_6_frozen,route_6_frozen,"Candidate structure 6: gaussian band, sqrt transform, frozen",3,55.262814,51.759219,46.96796,43.691294,78.632785,55.029686
+route_7_learned,route_7,"Candidate structure 7: raised_cosine band, sqrt transform, learned",3,68.264095,77.174997,65.621729,50.326635,79.933019,67.328244
+route_7_frozen,route_7_frozen,"Candidate structure 7: raised_cosine band, sqrt transform, frozen",3,53.98569,52.421921,45.182406,43.074602,75.263833,53.740458
+route_8_learned,route_8,"Candidate structure 8: raised_cosine band, power transform, learned",3,78.466256,86.260671,64.115234,71.976098,91.513019,77.709924
+route_8_frozen,route_8_frozen,"Candidate structure 8: raised_cosine band, power transform, frozen",3,53.98569,52.421921,45.182406,43.074602,75.263833,53.740458
+route_9_learned,route_9,"Candidate structure 9: rectangular band, log transform, learned",3,87.12526,96.164275,82.15697,80.773806,89.405991,85.81849
+route_9_frozen,route_9_frozen,"Candidate structure 9: rectangular band, log transform, frozen",3,82.974303,96.136645,77.631418,73.459499,84.669651,81.255301
+slope_or_energy_oracle_union,D_or_E,Oracle union of the slope-only and energy-only models,3,79.248097,98.322851,76.094844,62.762183,79.81251,77.251908

@@ -1,0 +1,2 @@
+# Route 4: No compression (test if compression is necessary)
+compression: identity

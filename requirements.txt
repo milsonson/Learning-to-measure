@@ -1,0 +1,12 @@
+# Tested with Python 3.12.13 on Linux, NVIDIA RTX 4060 Laptop GPU.
+# Install PyTorch for your CUDA version first (https://pytorch.org); the archived steel runs
+# were produced with torch 2.5.1+cu121 and reproduce prediction-for-prediction with 2.11.0+cu128.
+torch>=2.5
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.9.1
+soundfile==0.14.0
+PyYAML==6.0.4
+matplotlib==3.11.2
+joblib

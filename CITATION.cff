@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Learning to Measure: Differentiable Feature Networks for Physical Signals (code)"
+type: software
+license: MIT
+repository-code: "https://github.com/milsonson/Learning-to-measure"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25439959"
+    description: "Recordings, manifests and per-fold results (Zenodo)"
+authors:
+  - family-names: Pan
+    given-names: Beining
+    orcid: "https://orcid.org/0009-0006-6919-9822"
+    affiliation: "Department of Physics, Fudan University"
+  - family-names: Sun
+    given-names: Chongwen
+    orcid: "https://orcid.org/0009-0001-0979-1959"
+    affiliation: "Department of Physics, Fudan University"
+  - family-names: Chen
+    given-names: Yixiao
+    affiliation: "Department of Physics, Fudan University"
+  - family-names: Chen
+    given-names: Guanqi
+    affiliation: "Department of Physics, Fudan University"
+  - family-names: Wei
+    given-names: Xinyuan
+    affiliation: "Department of Physics, Fudan University"
+preferred-citation:
+  type: article
+  title: "Learning to Measure: Differentiable Feature Networks for Physical Signals"
+  authors:
+    - family-names: Pan
+      given-names: Beining
+    - family-names: Sun
+      given-names: Chongwen
+    - family-names: Chen
+      given-names: Yixiao
+    - family-names: Chen
+      given-names: Guanqi
+    - family-names: Wei
+      given-names: Xinyuan
+  year: 2026

@@ -1,0 +1,19 @@
+# Audio and per-fold archives are distributed through Zenodo (see data/README.md)
+data/*
+!data/README.md
+!data/manifests/
+
+# Local environment, manuscript sources, caches and new runs
+.venv/
+paper/
+runs/
+__pycache__/
+*.pyc
+*.pt
+diffphys/prism/cache/
+diffphys/dpf/results/
+experiments/route_comparison/results/
+experiments/audit1219/1965/
+experiments/audit1219/2072/
+data.local.json
+.env

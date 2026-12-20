@@ -1,0 +1,10 @@
+outer_held_out_shape,selected,band,compression,state,runner_up,inner_score_selected,inner_score_runner_up,inner_gap_pp,outer_cell_balanced_recall,n_outer_segments
+100sq,route_1/learned,cosine,log,learned,route_9/learned,89.344541,89.321545,0.022996,82.173077,206
+110x70,route_1/learned,cosine,log,learned,route_9/learned,89.250061,88.585589,0.664472,81.669483,224
+150sq,route_0/learned,gaussian,log,learned,route_1/learned,86.827214,84.993228,1.833986,99.509804,209
+150x100,route_9/learned,rectangle,log,learned,route_1/learned,88.877537,85.464267,3.413270,74.159292,259
+180x120,route_0/learned,gaussian,log,learned,route_1/learned,85.813280,84.715133,1.098147,99.056604,215
+200x80,route_1/learned,cosine,log,learned,route_0/learned,89.397607,88.541058,0.856549,81.250000,215
+210sq,route_0/learned,gaussian,log,learned,route_1/learned,86.030991,85.302511,0.728480,92.371190,212
+210x140,route_0/learned,gaussian,log,learned,route_1/learned,89.118016,87.803188,1.314827,88.785196,211
+280x130,route_0/learned,gaussian,log,learned,route_9/learned,83.224832,81.366020,1.858812,98.593641,214

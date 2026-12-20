@@ -1,0 +1,5 @@
+readouts,classifier,model,cell_balanced_recall
+slope_energy,mlp,dpf_learned,89.949926
+std_mean,mlp,std_mean_learned,86.633364
+slope_energy,rbf_svm,dpf_learned__rbf_svm,87.664981
+std_mean,rbf_svm,std_mean_learned__rbf_svm,87.596968

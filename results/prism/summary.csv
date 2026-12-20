@@ -1,0 +1,32 @@
+model,description,n,correct,accuracy
+route_0_learned,"Candidate structure 0: gaussian carrier band, log spectral transform, learned, 40 epochs",1149,1092,95.0392
+route_0_frozen,"Candidate structure 0: gaussian carrier band, log spectral transform, frozen, 40 epochs",1149,1100,95.7354
+route_1_learned,"Candidate structure 1: raised_cosine carrier band, log spectral transform, learned, 40 epochs",1149,1093,95.1262
+route_1_frozen,"Candidate structure 1: raised_cosine carrier band, log spectral transform, frozen, 40 epochs",1149,1100,95.7354
+route_2_learned,"Candidate structure 2: rectangular carrier band, sqrt spectral transform, learned, 40 epochs",1149,1079,93.9077
+route_2_frozen,"Candidate structure 2: rectangular carrier band, sqrt spectral transform, frozen, 40 epochs",1149,1069,93.0374
+route_3_learned,"Candidate structure 3: gaussian carrier band, power spectral transform, learned, 40 epochs",1149,1079,93.9077
+route_3_frozen,"Candidate structure 3: gaussian carrier band, power spectral transform, frozen, 40 epochs",1149,1070,93.1245
+route_4_learned,"Candidate structure 4: gaussian carrier band, identity spectral transform, learned, 40 epochs",1149,995,86.597
+route_4_frozen,"Candidate structure 4: gaussian carrier band, identity spectral transform, frozen, 40 epochs",1149,960,83.5509
+route_5_learned,"Candidate structure 5: rectangular carrier band, power spectral transform, learned, 40 epochs",1149,1084,94.3429
+route_5_frozen,"Candidate structure 5: rectangular carrier band, power spectral transform, frozen, 40 epochs",1149,1069,93.0374
+route_6_learned,"Candidate structure 6: gaussian carrier band, sqrt spectral transform, learned, 40 epochs",1149,1077,93.7337
+route_6_frozen,"Candidate structure 6: gaussian carrier band, sqrt spectral transform, frozen, 40 epochs",1149,1070,93.1245
+route_7_learned,"Candidate structure 7: raised_cosine carrier band, sqrt spectral transform, learned, 40 epochs",1149,1077,93.7337
+route_7_frozen,"Candidate structure 7: raised_cosine carrier band, sqrt spectral transform, frozen, 40 epochs",1149,1070,93.1245
+route_8_learned,"Candidate structure 8: raised_cosine carrier band, power spectral transform, learned, 40 epochs",1149,1076,93.6466
+route_8_frozen,"Candidate structure 8: raised_cosine carrier band, power spectral transform, frozen, 40 epochs",1149,1070,93.1245
+route_9_learned,"Candidate structure 9: rectangular carrier band, log spectral transform, learned, 40 epochs",1149,1092,95.0392
+route_9_frozen,"Candidate structure 9: rectangular carrier band, log spectral transform, frozen, 40 epochs",1149,1101,95.8225
+dpf_120ep_frozen,"Selected structure (Gaussian + log), 120 epochs, front-end peak LR 0",1149,1115,97.0409
+dpf_120ep_lr1e-4,"Selected structure (Gaussian + log), 120 epochs, front-end peak LR 0.0001",1149,1111,96.6928
+dpf_120ep_lr3e-4,"Selected structure (Gaussian + log), 120 epochs, front-end peak LR 0.0003",1149,1117,97.215
+dpf_120ep_lr1e-3,"Selected structure (Gaussian + log), 120 epochs, front-end peak LR 0.001",1149,1116,97.1279
+dpf_120ep_lr3e-3,"Selected structure (Gaussian + log), 120 epochs, front-end peak LR 0.003",1149,1114,96.9539
+dpf_120ep_lr1e-2,"Selected structure (Gaussian + log), 120 epochs, front-end peak LR 0.01",1149,1118,97.302
+cnn_on_dpf_spectra,"CNN on frozen DPF log-frequency spectra with time stretching, 120 epochs",1149,1106,96.2576
+order_tracking,Tachometer-free order tracking (fit once),383,339,88.5117
+order_tracking_stretch,Order tracking + time-stretching augmentation,383,354,92.4282
+order_tracking_dpf_comb_sidebands,Order tracking + DPF harmonic comb and sidebands,383,371,96.8668
+handcrafted_306,306 handcrafted features with a classical classifier,1149,763,66.4056
