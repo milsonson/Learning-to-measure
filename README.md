@@ -52,10 +52,18 @@ next to the value quoted in the paper. It takes a few seconds.
 
 ## 2. Get the data
 
-Download the dataset archive from Zenodo ([doi:10.5281/zenodo.25439959](https://doi.org/10.5281/zenodo.25439959)) and unpack its `data/` folder into the
-repository root, so that `data/steel/...` and `data/prism/Recordings/...` sit next to `data/manifests/`.
-The same record contains `result_archive/`, the per-fold result files (including learned front-end
-parameters and model states) from which `results/` was extracted.
+Download the Zenodo record ([doi:10.5281/zenodo.25439959](https://doi.org/10.5281/zenodo.25439959)) and
+unzip all parts in the repository root (each archive already contains the `data/...` or
+`result_archive/...` prefix):
+
+```bash
+for z in steel_part*.zip prism_part*.zip; do unzip -q "$z"; done   # audio -> data/steel, data/prism
+unzip -q result_archive.zip                                          # optional: per-fold result files
+```
+
+The manifests on Zenodo are identical to `data/manifests/` in this repository. `result_archive/` holds
+the per-fold result files (predictions, learned front-end parameters, model states) from which
+`results/` was extracted.
 
 ## 3. Steel plates
 

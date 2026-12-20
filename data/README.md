@@ -1,7 +1,7 @@
 # Data
 
-The audio is distributed through Zenodo ([doi:10.5281/zenodo.25439959](https://doi.org/10.5281/zenodo.25439959)); this folder holds the manifests. Unpack the
-archive's `data/` folder here so that the paths in the manifests resolve relative to `data/`.
+The audio is distributed through Zenodo ([doi:10.5281/zenodo.25439959](https://doi.org/10.5281/zenodo.25439959)); this folder holds the manifests. Unzip
+`steel_part*.zip` and `prism_part*.zip` in the repository root; the paths in the manifests are relative to `data/`.
 
 ## Steel plates — `manifests/steel_segments.csv`
 
