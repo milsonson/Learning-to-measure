@@ -1,13 +1,26 @@
-# Learning to Measure: Differentiable Feature Networks for Physical Signals
+# Learning to Measure
 
-Code, lightweight results and reproduction instructions for the paper
+**Differentiable Feature Networks for Physical Signals** · Fudan University, 2026
 
-> B. Pan\*, C. Sun\*, Y. Chen, G. Chen, X. Wei. *Learning to Measure: Differentiable Feature Networks for Physical Signals.* Department of Physics, Fudan University (2026). \*Equal contribution.
+[**Project page**](https://milsonson.github.io/Learning-to-measure/) · [Paper on arXiv](https://arxiv.org/abs/2612.33187) · [Data & checkpoints](https://doi.org/10.5281/zenodo.25439959) · [Verify the results](#1-check-the-reported-numbers-no-data-or-gpu-needed) · [Paper-to-code map](paper_map.md)
 
-A Differentiable Physical Front-end (DPF) turns a physics-guided measurement recipe into a mapping whose
-operator structure is chosen by cross-condition validation and whose bounded physical parameters
-(band centres in Hz, windows in seconds, ...) are learned from the target labels alone, jointly with a
-low-capacity classifier. The paper evaluates it on two acoustic tasks:
+[![A signal passing through a set of measurement marks](docs/measurement.svg)](https://milsonson.github.io/Learning-to-measure/)
+
+**What if training a model could also give us a new way to make a measurement?**
+
+Physics can tell us that the decay of a vibration matters. It rarely tells us exactly which frequencies to listen to, or how long to listen. We leave those choices open to learning.
+
+In a **differentiable feature network**, researchers build a measurement procedure from physical operations. We compare candidate designs across experimental conditions. Within each design, the Differentiable Physical Front-end (DPF) and a small classifier train together using only target labels. The settings remain readable in units like hertz and seconds. You can inspect them, change them, or use them in another system.
+
+[**Read the story behind the method →**](https://milsonson.github.io/Learning-to-measure/)
+
+Beining Pan\*, Chongwen Sun\*, Yixiao Chen, Guanqi Chen, Xinyuan Wei<br>
+Department of Physics, Fudan University · \* Equal contribution
+
+## What did we learn?
+
+- **Where to listen.** On steel plates of unseen shapes, learning where and when to measure improved thickness recall by **4.63 percentage points** over the frozen front-end. Changing the contrast between neighboring bands revealed how the classifier uses differences in decay to distinguish similar thicknesses.
+- **What we can reuse.** For spinning prisms, the frozen design already worked well. Moving the rotation and spectral measurement rules into a classical pipeline yielded **96.87% accuracy** without a speed sensor, close to the trained network’s 97.13%.
 
 | Task | Data | Protocol | Headline result |
 |---|---|---|---|

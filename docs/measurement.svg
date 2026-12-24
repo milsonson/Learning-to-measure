@@ -1,0 +1,38 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none" stroke-linecap="round">
+  <title>A signal separates into distinct, measurable patterns</title>
+  <rect width="1200" height="360" fill="#eee8dc"/>
+  <defs>
+    <path id="strand" d="M-12 185 C100 185 116 30 210 156 S303 259 390 176 S503 33 618 81 S746 106 830 75 S974 46 1022 134 S1120 194 1210 169"/>
+    <g id="fan" stroke-width="1.6">
+      <use xlink:href="#strand"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .95 0 12)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .9 0 24)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .85 0 36)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .8 0 48)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .75 0 60)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .7 0 72)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .65 0 84)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .6 0 96)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .55 0 108)"/>
+      <use xlink:href="#strand" transform="matrix(1 0 0 .5 0 120)"/>
+    </g>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 0V5" stroke="#292721" stroke-width="2"/>
+    </pattern>
+    <path id="wave" d="M-30 180 Q-10 105 10 180 T50 180 T90 180 T130 180 T170 180 T210 180 T250 180 T290 180 T330 180 T370 180 T410 180 T450 180 T490 180 T530 180 T570 180 T610 180 T650 180 T690 180 T730 180 T770 180 T810 180 T850 180 T890 180 T930 180 T970 180 T1010 180 T1050 180 T1090 180 T1130 180 T1170 180 T1210 180"/>
+  </defs>
+  <circle cx="278" cy="180" r="138" fill="#d97049"/>
+  <circle cx="920" cy="180" r="138" fill="url(#hatch)"/>
+  <g stroke="#201e19">
+    <use xlink:href="#fan"/>
+    <use xlink:href="#fan" transform="translate(0 360) scale(1 -1)"/>
+    <use xlink:href="#wave" stroke-width="2.4"/>
+  </g>
+  <g stroke="#bc4d2b" stroke-width="1.5">
+    <path d="M485 40V320M600 40V320M715 40V320" stroke-dasharray="3 5"/>
+    <path d="M476 40h18m97 0h18m97 0h18M476 320h18m97 0h18m97 0h18"/>
+  </g>
+  <g fill="#bd4c29">
+    <circle cx="485" cy="196" r="7"/><circle cx="600" cy="208" r="7"/><circle cx="715" cy="145" r="7"/>
+  </g>
+</svg>

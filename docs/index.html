@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning to Measure — Differentiable Feature Networks for Physical Signals</title>
+  <meta name="description" content="Can a model learn how to measure? We show how physicists can design the operations, let data tune the instrument, and take a measurement method back to the lab.">
+  <meta property="og:image" content="https://milsonson.github.io/Learning-to-measure/measurement.svg">
+  <style>
+    * { box-sizing: border-box }
+    :root { color-scheme: light; --ink: #24231f; --accent: #a34225; --rule: #d4d0c6 }
+    body { margin: 0 auto; width: min(90%, 1140px); background: #faf9f5; color: var(--ink); font: 21px/1.55 Georgia, 'Times New Roman', serif }
+    nav, footer, .meta, .links { font: 500 16px/1.5 Arial, sans-serif }
+    nav, footer { display: flex; justify-content: space-between; align-items: center; padding: 23px 0; border-bottom: 1px solid var(--rule) }
+    nav strong { letter-spacing: -.04em; font-size: 20px }
+    a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+    a:hover, a:focus-visible { color: var(--accent) }
+    nav a { text-decoration: none; margin-left: 22px }
+    header { text-align: center; padding: clamp(44px, 5vw, 76px) 0 38px }
+    h1, h2, p { margin: 0; font-weight: normal }
+    h1 { font-size: clamp(32px, 10vw, 112px); line-height: 1.05; letter-spacing: -.047em }
+    h1 em { color: var(--accent) }
+    header p { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.26; max-width: 760px; margin: 22px auto 28px; letter-spacing: -.025em; text-wrap: balance }
+    .meta { color: #625e56; font-size: 15px }
+    .cover { width: 100%; display: block; height: auto }
+    section { max-width: 690px; margin: clamp(40px, 5vw, 72px) auto }
+    section p { margin-top: 1em }
+    .lead { font-size: 1.27em; line-height: 1.38; letter-spacing: -.017em }
+    h2 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -.038em; line-height: 1.1; margin: 1.5em 0 .6em; text-wrap: balance }
+    aside { border-block: 1px solid var(--rule); margin: 2.2em 0; padding: 1.25em 0; color: var(--accent); font-size: 1.45em; line-height: 1.25; letter-spacing: -.025em }
+    #paper { border-top: 1px solid var(--rule); padding-top: 34px }
+    #paper h2 { font-size: 1.55em; margin-top: 16px }
+    .links { display: flex; gap: 22px; align-items: center; margin-top: 28px; flex-wrap: wrap }
+    .button { background: var(--ink); color: white; padding: 11px 18px; border-radius: 7px; text-decoration: none }
+    .button:hover, .button:focus-visible { background: var(--accent); color: white }
+    footer { border-top: 1px solid var(--rule); border-bottom: 0; gap: 10px; flex-wrap: wrap; font-size: 14px }
+    @media (max-width: 640px) {
+      body { font-size: 19px }
+      nav strong { font-size: 16px }
+      nav a { font-size: 14px; margin-left: 10px }
+      .cover { height: 44vw; object-fit: cover }
+      .links { gap: 16px; font-size: 15px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Research resources">
+    <strong>Fudan Physics</strong>
+    <div><a href="#paper">Authors</a><a href="https://github.com/milsonson/Learning-to-measure">Code</a><a href="https://arxiv.org/abs/2612.33187">Paper ↗</a></div>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <h1>Learning to <em>Measure</em></h1>
+        <p>We teach machines to predict physical properties. Can we also teach them how to measure?</p>
+        <div class="meta">Beining Pan, Chongwen Sun, Yixiao Chen, Guanqi&nbsp;Chen &amp; Xinyuan&nbsp;Wei</div>
+      </header>
+      <img class="cover" src="measurement.svg" width="1200" height="360" alt="Illustration of a waveform passing through a set of measurement marks.">
+      <section>
+        <p class="lead">Imagine two outcomes of a machine learning experiment. In the first, you leave with a model that makes accurate predictions. In the second, you also leave with a new way to make a measurement.</p>
+        <p>That second outcome has a life of its own. You can write the procedure down. A colleague can try it with a different model. And if the procedure works surprisingly well, you have a new question to take back to the lab. What did we pick up in the signal that we had been missing?</p>
+        <p>In <a href="https://arxiv.org/abs/2612.33187">our paper</a>, we explore how to design learning systems with this second outcome in mind.</p>
+
+        <h2>Who designs the measurement?</h2>
+        <p>Every time we turn a recording into a physical quantity, we make choices. Which frequencies should we listen to? When should we start the clock? How long should we watch a vibration fade?</p>
+        <p>Physics often gives us a good reason to ask these questions long before it gives us precise answers. We might know that the rate of decay matters and still have to work out where to measure it.</p>
+        <p>One way forward is to fix those choices by hand and train a model on the resulting measurements. Another is to give a neural network the recording and let it learn the whole mapping. That can work beautifully, but it can be difficult to explain to a colleague exactly what to measure next time.</p>
+        <aside>What if we could specify the kinds of measurements a model can make, while leaving the precise settings open to learning?</aside>
+        <p>We call this idea a <strong>differentiable feature network</strong>. Think of the first part of the network as an instrument built in software. The researcher assembles it from familiar operations, such as isolating a frequency band or fitting a decay slope. Each adjustable setting has a physical meaning. A frequency stays in hertz. A time window stays in seconds.</p>
+        <p>We compare candidate designs under changing experimental conditions. Within each design, the instrument and a small classifier train together. Because each step is differentiable, we can trace the prediction error back through the calculation and use it to adjust the instrument’s settings along with the classifier. All we need as supervision is the final answer. Nobody has to label the best frequency band.</p>
+
+        <h2>What did the instrument learn?</h2>
+        <p>We tried this on steel plates. A flash of light sets a plate vibrating, and a microphone records the sound. We want to infer the thickness of a plate even if we’ve never seen its shape before.</p>
+        <p>Pitch is an appealing clue, until you change the outline of the plate. A change in shape can shift the pitch just as a change in thickness can. So we gave the network a different way to listen. It could compare how much energy sits in different frequency bands and how quickly the sound fades in each one.</p>
+        <p>After training, we could read off the four bands the network had settled on. Across repeated fits, they kept moving toward much the same places. We then tried a small intervention. We halved the difference in decay rates between two neighboring bands before passing the readings to the classifier. Suddenly, it was much more likely to mistake a 0.8 mm plate for a 1 mm plate.</p>
+        <p>That gave us a specific physical clue to investigate. It also gave us a recipe we could test by keeping the learned bands and replacing the classifier. Much of the gain survived.</p>
+
+        <h2>Can the method travel?</h2>
+        <p>For a second experiment, we played a steady tone at a spinning prism. Each passing face changes the sound. If those changes come twice as often, the prism might have twice as many sides. Or it might just be spinning twice as fast.</p>
+        <p>We built a way to consider several plausible rotation speeds from the sound itself, then look for patterns relative to each speed. The system could count sides at speeds it had never encountered in training, without a separate speed sensor.</p>
+        <p>Here, learning the exact settings added very little. The design of the measurement was already doing most of the work. When we took the same rules for estimating rotation and reading the spectrum into a classical signal-processing pipeline, it counted sides almost as accurately as the trained network.</p>
+
+        <h2>What we take back to the lab</h2>
+        <p>The steel plates taught us where to listen. The prisms showed us when the measurement procedure itself could travel. We could tell the difference because we could open up the instrument, fix its settings, change one reading at a time, and try its parts elsewhere.</p>
+        <p>We’ve tested this idea in two acoustic systems. For researchers working with other kinds of signals, we’d suggest starting with a question. <em>If this model succeeds, what would I like to be able to measure tomorrow?</em></p>
+      </section>
+      <section id="paper">
+        <div class="meta">Research paper · December 2026</div>
+        <h2>Learning to Measure: Differentiable Feature Networks for Physical Signals</h2>
+        <p>Beining Pan*, Chongwen Sun*, Yixiao Chen, Guanqi&nbsp;Chen &amp; Xinyuan&nbsp;Wei</p>
+        <p class="meta">Department of Physics, Fudan University<br>* Equal contribution</p>
+        <div class="links">
+          <a class="button" href="https://arxiv.org/pdf/2612.33187">Read the paper ↗</a>
+          <a href="https://github.com/milsonson/Learning-to-measure">Source code</a>
+          <a href="https://doi.org/10.5281/zenodo.25439959">Data</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>Department of Physics, Fudan University <a href="mailto:xinyuanwei@fudan.edu.cn">Contact Xinyuan Wei ↗</a></footer>
+</body>
+</html>
